@@ -30,3 +30,6 @@ mobile-app/doha-extraco-*.json
 .DS_Store
 *.log
 npm-debug.*
+
+# Claude Code personal settings
+.claude/settings.local.json
