@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+.cache/
+dist/
+build/
+web-build/
+
+# Expo
+.expo/
+.expo-shared/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.keystore
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+mobile-app/credentials/*
+!mobile-app/credentials/.gitkeep
+!mobile-app/credentials/*.example
+mobile-app/doha-extraco-*.json
+*service-account*.json
+!*.json.example
+
+# OS / editor
+.DS_Store
+*.log
+npm-debug.*
