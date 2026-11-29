@@ -534,6 +534,12 @@ export function StatusChangeDialog({ panel, isOpen, onClose, onStatusChanged }: 
                     value={statusChangeDate}
                     mode="date"
                     display="spinner"
+                    // iOS: the spinner collapses to 0 height under the New Architecture
+                    // unless sized explicitly; white text keeps it readable on the red card.
+                    // Both props are ignored by Android's native dialog.
+                    style={{ height: 216, alignSelf: 'stretch' }}
+                    textColor="#FFFFFF"
+                    themeVariant="dark"
                     onChange={(event: { type: string }, date: Date | undefined) => {
                       if (event.type === 'set' && date) {
                         date.setHours(0, 0, 0, 0);
