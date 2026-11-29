@@ -42,6 +42,9 @@
         "serviceAccountKeyPath": "./credentials/google-play-service-account.json",
         "track": "internal",
         "releaseStatus": "completed"
+      },
+      "ios": {
+        "ascAppId": "6745123890"
       }
     }
   }

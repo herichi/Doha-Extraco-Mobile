@@ -1,0 +1,24 @@
+# Build iOS + envoi sur TestFlight, déclenché uniquement par un tag de version (ex. v1.1.4).
+# Exécuté par EAS Workflows (expo.dev) une fois le dépôt GitHub relié au projet,
+# avec "Base directory" = mobile-app.
+name: iOS TestFlight
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build_ios:
+    name: Build iOS (production)
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  submit_ios:
+    name: Submit to TestFlight
+    needs: [build_ios]
+    type: submit
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: production
